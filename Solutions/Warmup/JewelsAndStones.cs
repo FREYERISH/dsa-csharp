@@ -14,7 +14,20 @@ public class JewelsAndStones
 {
     public int Solve(string jewels, string stones)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        HashSet<char> ans = new HashSet<char>();
+        int count =  0;
+        foreach( char j in jewels)
+        {
+            ans.Add(j);
+        }
+
+        foreach(char s in stones)
+        {
+            if (ans.Contains(s))
+            {
+                count++;
+            }
+        }
+        return count;
     }
 }
