@@ -14,7 +14,16 @@ public class IntersectionOfTwoArrays
 {
     public int[] Solve(int[] nums1, int[] nums2)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        HashSet<int> first = new HashSet<int>(nums1);
+        HashSet<int> result = new HashSet<int>();
+        
+        foreach(int s in nums2)
+        {
+            if (first.Contains(s))
+            {
+                result.Add(s); 
+            }
+        }
+        return result.ToArray();
     }
 }
