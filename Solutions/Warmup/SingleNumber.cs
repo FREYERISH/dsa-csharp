@@ -14,7 +14,11 @@ public class SingleNumber
 {
     public int Solve(int[] nums)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        int result = 0;
+        foreach(int n in nums)
+        {
+            result ^= n;
+        }
+        return result;
     }
 }
