@@ -14,7 +14,30 @@ public class KidsWithCandies
 {
     public IList<bool> Solve(int[] candies, int extraCandies)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        bool[] ans = new bool[candies.Length];
+        int max = 0;
+        for(int i=0; i < candies.Length; i++)
+        {
+            if(candies[i] > max)
+            {
+                max = candies[i];
+            }
+        }
+        for(int i = 0; i < candies.Length; i++)
+        {
+            
+            if(candies[i] + extraCandies <  max)
+            {
+                
+                ans[i] = false;
+                
+            }
+            else
+            {
+                ans[i] = true;
+            }
+            
+        }
+        return ans.ToList();
     }
 }
