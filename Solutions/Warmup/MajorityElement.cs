@@ -14,7 +14,20 @@ public class MajorityElement
 {
     public int Solve(int[] nums)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        int candidate = 0;
+        int count = 0;
+        foreach(int n in nums){
+            if(count == 0 ){
+                candidate = n;
+            }
+            
+            if(n == candidate){
+            count++;
+            }else{
+                count--;
+            }
+            
+        }
+        return candidate;
     }
 }
