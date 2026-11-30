@@ -15,7 +15,30 @@ public class RansomNote
 {
     public bool Solve(string ransomNote, string magazine)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        Dictionary<char,int> mag = new Dictionary<char, int>();
+
+        foreach(char m in magazine)
+        {
+            if (mag.ContainsKey(m))
+            {
+                mag[m]++;
+            }
+            else
+            {
+                mag[m] = 1;
+            }
+        }
+        foreach(char n in ransomNote)
+        {
+            if (!mag.ContainsKey(n) || mag[n] == 0)
+            {
+                return false;
+            }
+            mag[n]--;
+        }
+        return true;
+
+
+
     }
 }
