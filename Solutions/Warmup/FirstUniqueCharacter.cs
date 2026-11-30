@@ -14,7 +14,27 @@ public class FirstUniqueCharacter
 {
     public int Solve(string s)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        Dictionary<char, int> seen = new Dictionary<char, int>();
+
+        foreach(char n in s)
+        {
+            if (seen.ContainsKey(n))
+            {
+                seen[n]++;
+            }
+            else
+            {
+                seen[n] = 1;
+            }
+        }
+
+        for(int  i = 0; i < s.Length; i++)
+        {
+            if(seen[s[i]] == 1)
+            {
+                return i;
+            }        
+        }
+        return -1;
     }
 }
