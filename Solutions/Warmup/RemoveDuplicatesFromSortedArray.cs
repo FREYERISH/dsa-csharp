@@ -15,7 +15,13 @@ public class RemoveDuplicatesFromSortedArray
 {
     public int Solve(int[] nums)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+       int write =1 ;
+        for(int i = 1 ; i<nums.Length;i++){
+            if(nums[i] != nums[i-1]){
+                nums[write] = nums[i];
+                write++;
+            }
+        }
+        return write;
     }
 }
