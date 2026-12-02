@@ -15,7 +15,17 @@ public class TwoSum
 {
     public int[] Solve(int[] nums, int target)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+         Dictionary<int,int> ans = new Dictionary<int,int>();
+        int partner = 0;
+        for(int i = 0 ; i<nums.Length;i++){
+            partner = target - nums[i];
+            if(ans.ContainsKey(partner)){
+                return new int[] {ans[partner],i} ;
+            }else{
+                ans[nums[i]] = i; 
+            }
+        }
+
+        return new int[0];
     }
 }
