@@ -15,7 +15,18 @@ public class MoveZeroes
 {
     public void Solve(int[] nums)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        int write = 0;
+
+        for(int i=0;i<nums.Length;i++){
+            if(nums[i] != 0){
+                nums[write] = nums[i];
+                write++;
+            }
+        }
+
+        for(int i = write; i<nums.Length;i++){
+            nums[i] = 0;
+        }
+
     }
 }
