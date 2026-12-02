@@ -14,7 +14,19 @@ public class ValidAnagram
 {
     public bool Solve(string s, string t)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        if (s.Length != t.Length) return false;
+
+        Dictionary<char, int> counts = new Dictionary<char, int>();
+        for (int i = 0; i < s.Length; i++)
+        {
+            counts[s[i]] = counts.GetValueOrDefault(s[i]) + 1;   // add for s
+            counts[t[i]] = counts.GetValueOrDefault(t[i]) - 1;   // subtract for t
+        }
+
+        foreach (var pair in counts)
+        {
+            if (pair.Value != 0) return false;
+        }
+        return true;
     }
 }

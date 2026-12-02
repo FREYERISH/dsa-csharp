@@ -14,7 +14,19 @@ public class ContainsDuplicate
 {
     public bool Solve(int[] nums)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        HashSet<int> seen = new HashSet<int>();
+
+        foreach(int n in nums)
+        {
+            if (seen.Contains(n))
+            {
+                return true;
+            }
+            else
+            {
+                seen.Add(n);
+            }
+        }
+        return false;
     }
 }
