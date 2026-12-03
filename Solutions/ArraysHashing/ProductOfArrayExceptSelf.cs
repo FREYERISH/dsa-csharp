@@ -18,19 +18,18 @@ public class ProductOfArrayExceptSelf
         int n = nums.Length;
         int[] ans = new int[n];
 
-        // Pass 1 (forwards): ans[i] = product of everything to the LEFT of i
         ans[0] = 1;
         for (int i = 1; i < n; i++)
         {
             ans[i] = ans[i - 1] * nums[i - 1];
         }
 
-        // Pass 2 (backwards): multiply in the product of everything to the RIGHT of i
+
         int rightProduct = 1;
         for (int i = n - 1; i >= 0; i--)
         {
-            ans[i] = ans[i] * rightProduct;   // left × right
-            rightProduct = rightProduct * nums[i];  // include nums[i] for the next position
+            ans[i] = ans[i] * rightProduct;   
+            rightProduct = rightProduct * nums[i];  
         }
 
         return ans;
