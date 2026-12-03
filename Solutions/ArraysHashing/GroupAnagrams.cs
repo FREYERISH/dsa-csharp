@@ -15,7 +15,21 @@ public class GroupAnagrams
 {
     public IList<IList<string>> Solve(string[] strs)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        Dictionary<string, List<string>> groups = new Dictionary<string, List<string>>();
+
+        foreach(var s in strs){
+            char[] chars = s.ToCharArray();
+            Array.Sort(chars);
+            string key = new string(chars);
+
+            if(!groups.ContainsKey(key)){
+                groups[key] = new List<string>();
+            }
+
+            groups[key].Add(s);
+        }
+
+        return new List<IList<string>>(groups.Values);
+
     }
 }
