@@ -14,7 +14,29 @@ public class ValidPalindrome
 {
     public bool Solve(string s)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        int left = 0;
+        int right = s.Length - 1;
+
+        while (left < right)
+        {
+            if (!char.IsLetterOrDigit(s[left]))
+            {
+                left++;
+                continue;
+            }
+            if (!char.IsLetterOrDigit(s[right]))
+            {
+                right--;
+                continue;
+            }
+            if(char.ToLower(s[left]) != char.ToLower(s[right]))
+            {
+                return false;
+            }
+            left++;
+            right--;
+            
+        }
+        return true;
     }
 }
