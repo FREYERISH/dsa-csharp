@@ -14,7 +14,16 @@ public class TwoSumII
 {
     public int[] Solve(int[] numbers, int target)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        int left = 0;
+        int right = numbers.Length - 1;
+
+        while (left < right)
+        {
+            int sum = numbers[left] + numbers[right];
+            if (sum == target) return new int[] { left + 1, right + 1 };
+            else if (sum < target) left++;
+            else right--;
+        }
+        return new int[]{};
     }
 }
