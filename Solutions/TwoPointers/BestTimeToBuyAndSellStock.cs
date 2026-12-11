@@ -14,7 +14,27 @@ public class BestTimeToBuyAndSellStock
 {
     public int Solve(int[] prices)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        
+        int minPrice  = int.MaxValue;
+        int max = 0;
+
+
+        foreach (int price in prices)
+        {
+            if (minPrice > price)
+            {
+                minPrice = price;
+            }
+
+            int profit = price - minPrice;
+            if(profit > max)
+            {
+                max = profit;
+            }
+        }
+
+        
+
+        return max;
     }
 }
