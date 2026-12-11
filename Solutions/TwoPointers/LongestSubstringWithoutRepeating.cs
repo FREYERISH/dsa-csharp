@@ -14,7 +14,26 @@ public class LongestSubstringWithoutRepeating
 {
     public int Solve(string s)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        var window = new HashSet<char>();
+        int left  = 0;
+        int best = 0;
+        
+
+        for (int right = 0; right < s.Length; right++)
+        {
+
+
+            while (window.Contains(s[right]))
+            {
+                window.Remove(s[left]);
+                left++;
+            }
+            window.Add(s[right]);
+            int current = right - left + 1;
+            if(current>best) best = current;
+        }
+        return best;
+
+        
     }
 }
