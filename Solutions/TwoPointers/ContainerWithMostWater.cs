@@ -14,7 +14,19 @@ public class ContainerWithMostWater
 {
     public int Solve(int[] height)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        int left = 0;
+        int right = height.Length -1 ;
+        int best = 0;
+        
+        while (left < right)
+        {
+            int area = Math.Min(height[left], height[right]) * (right - left);
+            best = Math.Max(best, area);
+
+            if (height[left] < height[right]) left++;
+            else right--;
+        }
+        return best;
+
     }
 }
