@@ -51,7 +51,6 @@ public class MyQueue
 
     public bool Empty()
     {
-        if(stack2.Count>0) return false;
-        else  return true;
+        return stack1.Count == 0 && stack2.Count == 0;
     }
 }
