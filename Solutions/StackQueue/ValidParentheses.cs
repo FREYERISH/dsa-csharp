@@ -14,7 +14,28 @@ public class ValidParentheses
 {
     public bool Solve(string s)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+
+        var pairs = new Dictionary<char, char>
+        {
+            { ')', '(' },
+            { ']', '[' },
+            { '}', '{' }
+        };
+        var stack = new Stack<char>();
+
+        foreach (char c in s)
+        {
+            if (pairs.ContainsKey(c))         
+            {
+                if(stack.Count == 0 || stack.Peek() != pairs[c]) return false;
+                stack.Pop();
+            }
+            else                               
+            {
+                stack.Push(c);
+            }
+        }
+
+        return stack.Count == 0;
     }
 }
