@@ -11,33 +11,41 @@ public class MinStack
     //   1. Use a normal Stack<int> for the values.
     //   2. Use a SECOND Stack<int> that stores "the minimum so far" at each level.
     //   3. Push: push the value, and push Math.Min(value, current minimum) onto the min stack. Pop: pop both.
-
+    private Stack<int> stack = new Stack<int>();  
+    private Stack<int> mins = new Stack<int>();  
     public MinStack()
     {
-        // TODO: create your stacks here
+        
+
     }
 
     public void Push(int val)
     {
-        // TODO
-        throw new NotImplementedException();
+        stack.Push(val);
+        if (mins.Count == 0)
+        {
+            mins.Push(val);                       
+        }
+        else
+        {
+            mins.Push(Math.Min(val, mins.Peek()));
+        }
+
     }
 
     public void Pop()
     {
-        // TODO
-        throw new NotImplementedException();
+        stack.Pop();
+        mins.Pop(); 
     }
 
     public int Top()
     {
-        // TODO
-        throw new NotImplementedException();
+        return stack.Peek();
     }
 
     public int GetMin()
     {
-        // TODO: must be O(1), no looping through the stack
-        throw new NotImplementedException();
+        return mins.Peek(); 
     }
 }
