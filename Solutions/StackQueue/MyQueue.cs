@@ -12,32 +12,46 @@ public class MyQueue
     //   2. Push always goes onto the in stack.
     //   3. Pop/Peek: if the out stack is empty, move EVERYTHING from in to out (this reverses the order). Then use out.
 
+    private Stack<int> stack1 = new Stack<int>();
+    private Stack<int> stack2 = new Stack<int>();
     public MyQueue()
     {
-        // TODO: create your two stacks here
+        
     }
 
     public void Push(int x)
     {
-        // TODO
-        throw new NotImplementedException();
+        stack1.Push(x);
+        
     }
 
     public int Pop()
     {
-        // TODO
-        throw new NotImplementedException();
+        if(stack2.Count == 0)
+        {
+            while (stack1.Count > 0)
+            {
+                stack2.Push(stack1.Pop());
+            }
+        }
+        return stack2.Pop();
     }
 
     public int Peek()
     {
-        // TODO
-        throw new NotImplementedException();
+        if(stack2.Count == 0)
+        {
+            while (stack1.Count > 0)
+            {
+                stack2.Push(stack1.Pop());
+            }
+        }
+        return stack2.Peek();
     }
 
     public bool Empty()
     {
-        // TODO
-        throw new NotImplementedException();
+        if(stack2.Count>0) return false;
+        else  return true;
     }
 }
