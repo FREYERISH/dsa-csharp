@@ -14,7 +14,21 @@ public class DailyTemperatures
 {
     public int[] Solve(int[] temperatures)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        int n = temperatures.Length;
+        int[] ans = new int[n];            
+        Stack<int> s = new Stack<int>();   
+
+        for (int i = 0; i < n; i++)
+        {
+            while (s.Count != 0 && temperatures[i]>temperatures[s.Peek()])
+            {
+                int day = s.Pop();      
+                ans[day] = i - day;  
+            }
+            s.Push(i);
+        }
+
+        return ans;
+
     }
 }
