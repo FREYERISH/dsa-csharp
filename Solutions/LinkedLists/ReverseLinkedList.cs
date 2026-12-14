@@ -18,7 +18,17 @@ public class ReverseLinkedList
 {
     public ListNode Solve(ListNode head)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        ListNode curr = head;
+        ListNode prev = null;
+    
+
+        while(curr != null)
+        {
+            ListNode next = curr.next;
+            curr.next = prev;
+            prev = curr;
+            curr = next;
+        }
+        return prev;
     }
 }
