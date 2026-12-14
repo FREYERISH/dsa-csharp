@@ -14,7 +14,32 @@ public class EvaluateReversePolishNotation
 {
     public int Solve(string[] tokens)
     {
-        // TODO: write your solution here, then delete the line below.
-        throw new NotImplementedException();
+        Stack<int> s = new Stack<int>();
+        int result = 0;
+
+        for(int i = 0 ; i<tokens.Length; i++){
+            if (tokens[i] == "+" || tokens[i] == "-" || tokens[i] == "*" || tokens[i] == "/")
+            {
+                
+                int b = s.Pop();
+                int a = s.Pop();
+                switch (tokens[i])
+                {
+                    case "+": result = a + b; break;
+                    case "-": result = a - b; break;
+                    case "*": result = a * b; break;
+                    case "/": result = a / b; break;
+                }
+                s.Push(result);
+            }
+            else
+            {
+                int value = int.Parse(tokens[i]);
+                s.Push(value);
+            }
+        }
+
+        return s.Peek();
+
     }
 }
